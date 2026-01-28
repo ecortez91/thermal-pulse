@@ -1,0 +1,27 @@
+{
+  "name": "system-monitor",
+  "version": "1.0.0",
+  "description": "System temperature monitoring tool for Windows via LibreHardwareMonitor",
+  "main": "src/index.js",
+  "bin": {
+    "sysmon": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "watch": "node src/cli.js --watch",
+    "compact": "node src/cli.js --format compact"
+  },
+  "keywords": [
+    "temperature",
+    "monitoring",
+    "cpu",
+    "gpu",
+    "librehardwaremonitor",
+    "windows"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

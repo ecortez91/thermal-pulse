@@ -1,0 +1,134 @@
+/**
+ * System Monitor Widget Styles
+ * 
+ * Dark theme optimized for Clawdbot Canvas dashboard.
+ */
+
+.sysmon-widget {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 16px;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #fff;
+}
+
+.sysmon-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.sysmon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sysmon-card {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.sysmon-card.sysmon-ok {
+  border-color: rgba(36, 224, 138, 0.4);
+}
+
+.sysmon-card.sysmon-warning {
+  border-color: rgba(255, 193, 7, 0.6);
+  background: rgba(255, 193, 7, 0.1);
+}
+
+.sysmon-card.sysmon-critical {
+  border-color: rgba(255, 92, 92, 0.8);
+  background: rgba(255, 92, 92, 0.15);
+  animation: pulse-critical 1.5s ease-in-out infinite;
+}
+
+.sysmon-card.sysmon-unknown {
+  border-color: rgba(255, 255, 255, 0.1);
+  opacity: 0.6;
+}
+
+@keyframes pulse-critical {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.sysmon-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.sysmon-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sysmon-ok .sysmon-value {
+  color: #24e08a;
+}
+
+.sysmon-warning .sysmon-value {
+  color: #ffc107;
+}
+
+.sysmon-critical .sysmon-value {
+  color: #ff5c5c;
+}
+
+.sysmon-footer {
+  margin-top: 12px;
+  font-size: 10px;
+  opacity: 0.5;
+  text-align: right;
+}
+
+.sysmon-status {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.sysmon-hint {
+  font-size: 11px;
+  opacity: 0.5;
+  margin-top: 8px;
+}
+
+.sysmon-loading .sysmon-status {
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 0.3; }
+}
+
+.sysmon-error {
+  border-color: rgba(255, 92, 92, 0.4);
+}
+
+.sysmon-error .sysmon-status {
+  color: #ff5c5c;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .sysmon-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sysmon-value {
+    font-size: 24px;
+  }
+}
